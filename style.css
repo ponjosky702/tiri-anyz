@@ -27,8 +27,10 @@ main {
   background: var(--ochre);
   overflow: hidden;
 }
+.illustration:has(video) { aspect-ratio: 16 / 9; }
 
-.illustration img {
+.illustration img,
+.illustration video {
   display: block;
   width: 100%;
   height: 100%;

@@ -1,8 +1,9 @@
 (() => {
+  const video = document.querySelector(".illustration video");
   const labels = {
-    kk: ["Тыңдау", "Тоқтату"],
-    ru: ["Слушать", "Стоп"],
-    en: ["Listen", "Stop"]
+    kk: [video ? "Көру" : "Тыңдау", "Тоқтату"],
+    ru: [video ? "Смотреть" : "Слушать", "Стоп"],
+    en: [video ? "Watch" : "Listen", "Stop"]
   };
   const articles = [...document.querySelectorAll("article")];
   const buttons = [...document.querySelectorAll("[data-lang]")];
@@ -33,6 +34,10 @@
     if (audio) {
       audio.pause();
       try { audio.currentTime = 0; } catch (_) {}
+    }
+    if (video) {
+      video.pause();
+      try { video.currentTime = 0; } catch (_) {}
     }
     if (synth) synth.cancel();
     update();
@@ -103,6 +108,9 @@
     const token = ++serial;
     playing = true;
     update();
+    if (video) {
+      try { video.play().catch(() => {}); } catch (_) {}
+    }
     // no mp3 loaded: speak right inside the tap, iOS blocks speech started later
     if (!mediaReady && voice()) { speak(token); return; }
     try {
