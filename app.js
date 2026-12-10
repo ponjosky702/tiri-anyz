@@ -72,7 +72,7 @@
       button.setAttribute("aria-pressed", String(button.dataset.lang === lang));
     });
     articles.forEach(article => { article.hidden = article.lang !== lang; });
-    mediaReady = false;
+    mediaReady = true; // assume the mp3 exists; iOS may never preload it, onerror turns this off
     const player = new Audio();
     audio = player;
     player.preload = "metadata";
