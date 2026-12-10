@@ -1,14 +1,14 @@
 (() => {
   const video = document.querySelector(".illustration video");
   const labels = {
-    kk: [video ? "Көру" : "Тыңдау", "Тоқтату"],
-    ru: [video ? "Смотреть" : "Слушать", "Стоп"],
-    en: [video ? "Watch" : "Listen", "Stop"]
+    kk: [video ? "Көру" : "Тыңдау", "Тоқтату", "Бекет ата туралы бейне"],
+    ru: [video ? "Смотреть" : "Слушать", "Стоп", "Видео о Бекет-ата"],
+    en: [video ? "Watch" : "Listen", "Stop", "Video about Beket-Ata"]
   };
   const articles = [...document.querySelectorAll("article")];
   const buttons = [...document.querySelectorAll("[data-lang]")];
   const listen = document.querySelector(".listen");
-  const synth = window.speechSynthesis;
+  const synth = video ? null : window.speechSynthesis;
   let lang;
   let audio;
   let mediaReady = false;
@@ -22,9 +22,10 @@
   }
 
   function update() {
-    listen.hidden = !playing && !mediaReady && !voice();
+    listen.hidden = !video && !playing && !mediaReady && !voice();
     listen.textContent = labels[lang][playing ? 1 : 0];
     listen.setAttribute("aria-pressed", String(playing));
+    if (video) video.setAttribute("aria-label", labels[lang][2]);
   }
 
   function stop() {
@@ -37,7 +38,6 @@
     }
     if (video) {
       video.pause();
-      try { video.currentTime = 0; } catch (_) {}
     }
     if (synth) synth.cancel();
     update();
@@ -77,6 +77,12 @@
       button.setAttribute("aria-pressed", String(button.dataset.lang === lang));
     });
     articles.forEach(article => { article.hidden = article.lang !== lang; });
+    if (video) {
+      video.src = `video/beket-ata-${lang}.mp4`;
+      try { video.currentTime = 0; } catch (_) {}
+      update();
+      return;
+    }
     mediaReady = true; // assume the mp3 exists; iOS may never preload it, onerror turns this off
     const player = new Audio();
     audio = player;
@@ -101,6 +107,12 @@
   }
 
   listen.addEventListener("click", async () => {
+    if (video) {
+      if (video.paused) {
+        try { video.play().catch(() => {}); } catch (_) {}
+      } else video.pause();
+      return;
+    }
     if (playing) {
       stop();
       return;
@@ -108,9 +120,6 @@
     const token = ++serial;
     playing = true;
     update();
-    if (video) {
-      try { video.play().catch(() => {}); } catch (_) {}
-    }
     // no mp3 loaded: speak right inside the tap, iOS blocks speech started later
     if (!mediaReady && voice()) { speak(token); return; }
     try {
@@ -122,6 +131,15 @@
       update();
     }
   });
+
+  if (video) {
+    ["play", "pause", "ended"].forEach(event => {
+      video.addEventListener(event, () => {
+        playing = !video.paused && !video.ended;
+        update();
+      });
+    });
+  }
 
   buttons.forEach(button => {
     button.addEventListener("click", () => selectLanguage(button.dataset.lang));
