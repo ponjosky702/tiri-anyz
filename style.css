@@ -1,0 +1,66 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --chalk: #F7F1E6;
+  --ink: #1F2A30;
+  --ochre: #C8913F;
+  --turquoise: #1E7F86;
+  --on-accent: #FFF;
+  color: var(--ink);
+  background: var(--chalk);
+  font-size: 20px;
+  line-height: 1.6;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+[hidden] { display: none !important; }
+
+main {
+  max-width: 38em;
+  margin: 0 auto;
+  padding: 20px 18px 48px;
+}
+
+.illustration {
+  aspect-ratio: 3 / 2;
+  background: var(--ochre);
+  overflow: hidden;
+}
+
+.illustration img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.border { height: 16px; margin: 20px 0; background: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2756%27 height=%2716%27%3E%3Cpath d=%27M28 14v-4c0-5-5-9-10-8C8 4 9 12 15 12c5 0 6-5 2-6m11 8v-4c0-5 5-9 10-8c10 2 9 10 3 10-5 0-6-5-2-6%27 fill=%27none%27 stroke=%27%23C8913F%27 stroke-width=%271.5%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") 0 0 / 56px 16px space; }
+
+.languages { display: flex; gap: 8px; }
+button {
+  min-width: 64px;
+  min-height: 48px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 3px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 120ms ease;
+}
+
+button:active { transform: scale(0.96); }
+button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.languages [aria-pressed="true"], .listen { color: var(--on-accent); background: var(--turquoise); }
+h1 { margin: 26px 0 22px; font-size: clamp(2rem, 8vw, 3rem); line-height: 1.15; }
+p { margin: 0 0 1.2em; text-wrap: pretty; }
+.listen { width: 160px; margin-top: 16px; }
+
+@media (prefers-reduced-motion: reduce) {
+  button { transition: none; }
+}
