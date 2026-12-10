@@ -103,6 +103,8 @@
     const token = ++serial;
     playing = true;
     update();
+    // no mp3 loaded: speak right inside the tap, iOS blocks speech started later
+    if (!mediaReady && voice()) { speak(token); return; }
     try {
       await audio.play();
     } catch (_) {
@@ -116,7 +118,8 @@
   buttons.forEach(button => {
     button.addEventListener("click", () => selectLanguage(button.dataset.lang));
   });
-  if (synth) synth.addEventListener("voiceschanged", update);
+  if (synth && synth.addEventListener) synth.addEventListener("voiceschanged", update);
+  else if (synth) synth.onvoiceschanged = update;
   window.addEventListener("pagehide", stop);
 
   let saved;
